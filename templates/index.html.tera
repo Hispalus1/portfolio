@@ -351,7 +351,6 @@
       <div class="fade-up">
         <form class="contact-form" action="{{ form_action }}" method="POST">
           <input type="hidden" name="_subject" value="Nová zpráva z portfolia" />
-          <input type="hidden" name="_captcha" value="false" />
           <div class="form-group">
             <label class="form-label" for="name">Jméno</label>
             <input

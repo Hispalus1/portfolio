@@ -39,7 +39,7 @@ struct Experience {
 }
 
 /// Data pro šablonu. `static_site` = true při exportu pro GitHub Pages
-/// (formulář pak míří na FormSubmit místo na Rocket endpoint /contact).
+/// (formulář pak míří na Formspree místo na Rocket endpoint /contact).
 fn page_data(static_site: bool) -> impl Serialize {
     let stats = vec![
         Stat { value: "3+",  label: "Roky praxe v robotice" },
@@ -141,7 +141,7 @@ fn page_data(static_site: bool) -> impl Serialize {
     ];
 
     let form_action = if static_site {
-        "https://formsubmit.co/luki.hrna@seznam.cz"
+        "https://formspree.io/f/mqpbkwgy"
     } else {
         "/contact"
     };
