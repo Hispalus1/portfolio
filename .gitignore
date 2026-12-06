@@ -19,3 +19,6 @@ Thumbs.db
 # --- Rocket ---
 # If you store secrets in Rocket.toml, uncomment the next line
 # Rocket.toml
+
+# --- Static export (GitHub Pages) ---
+/dist

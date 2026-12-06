@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ title }}</title>
-  <meta name="description" content="Personal developer portfolio — projects, skills and contact." />
+  <meta name="description" content="Lukáš Hrňa — student informatiky na VŠB-TUO. Robotika, embedded vývoj, AI a 3D tisk." />
 
   <!-- Bootstrap 5 (layout/grid/utilities only) -->
   <link
@@ -15,7 +15,7 @@
   />
 
   <!-- Custom styles (overrides Bootstrap where needed) -->
-  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="stylesheet" href="static/css/style.css" />
 </head>
 <body>
 
@@ -32,6 +32,8 @@
 
   <ul class="nav-links" id="navLinks">
     <li><a href="#about">O mě</a></li>
+    <li><a href="#experience">Zkušenosti</a></li>
+    <li><a href="#education">Vzdělání</a></li>
     <li><a href="#technologies">Technologie</a></li>
     <li><a href="#projects">Projekty</a></li>
     <li><a href="#contact">Kontakt</a></li>
@@ -45,7 +47,7 @@
 <section id="hero">
   <div class="container">
     <div class="hero-content">
-      <p class="hero-label">Dostupný pro projekty</p>
+      <p class="hero-label">Hledám stáž / praxi v IT a automatizaci</p>
 
       <h1 class="hero-title">
         Lukáš<br>
@@ -53,8 +55,8 @@
       </h1>
 
       <p class="hero-subtitle">
-        Programuji blízko hardwaru — mikrokontroléry, sítě, PLD a systémový kód.
-        Baví mě věci, kde každý bit má cenu.
+        Student informatiky na VŠB-TUO. Programuji blízko hardwaru — robotika,
+        embedded vývoj, 3D tisk a AI pro analýzu medicínských snímků.
       </p>
 
       <div class="hero-ctas">
@@ -86,7 +88,7 @@
       <!-- Foto: nahraď soubor static/img/avatar.jpg svou fotkou (stejný název) -->
       <div class="about-image-block fade-up">
         <img
-          src="/static/img/avatar.jpg"
+          src="static/img/avatar.jpg"
           alt="Lukáš Hrna"
           style="width:100%;max-width:360px;border-radius:4px;border:1px solid var(--border);display:block;"
         />
@@ -103,22 +105,25 @@
         </div>
 
         <p>
-          Zajímám se o <strong>nízkoúrovňové programování</strong> — od assembleru a C přes
-          mikrokontroléry až po programovatelnou logiku (PLD/FPGA). Baví mě rozumět tomu,
-          co se děje pod kapotou.
+          Studuji <strong>informatiku na VŠB – Technické univerzitě Ostrava</strong> a specializuji se
+          na programování, <strong>robotiku a embedded vývoj</strong>. Mám praktické zkušenosti
+          s humanoidním robotem <strong>Poppy</strong>, 3D tiskem a elektronikou.
         </p>
         <p>
-          Věnuji se také <strong>počítačovým sítím</strong> — konfigurace Cisco zařízení,
-          síťové protokoly a architektura. Systémy, kde záleží na každém paketu.
+          Aktuálně na Ostravské univerzitě pomáhám trénovat a vyvíjet <strong>AI modely</strong>
+          pro analýzu CT snímků mozku a ultrazvukových snímků.
         </p>
         <p>
-          V poslední době mě fascinuje <strong>Rust</strong> jako jazyk, který přináší
-          bezpečnost paměti bez garbage collectoru — ideální pro embedded a systémový kód.
+          Nejvíc píšu v <strong>Pythonu</strong>, rád sahám po <strong>Rustu</strong> a C — baví mě
+          rozumět tomu, co se děje pod kapotou. Mluvím anglicky (B2 First) a učím se japonsky (A1).
         </p>
 
-        <div class="mt-4">
+        <div class="mt-4 d-flex flex-wrap" style="gap:1rem">
           <a href="https://github.com/Hispalus1" target="_blank" rel="noopener" class="btn-ghost">
             GitHub profil →
+          </a>
+          <a href="https://www.linkedin.com/in/lukáš-hrňa" target="_blank" rel="noopener" class="btn-ghost">
+            LinkedIn →
           </a>
         </div>
       </div>
@@ -144,9 +149,11 @@
     <div class="experience-list">
       {% for e in experiences %}
       <div class="experience-item fade-up">
+        {% if e.logo %}
         <div class="exp-logo-box">
-          <img src="/static/img/{{ e.logo }}" alt="{{ e.company }}">
+          <img src="static/img/{{ e.logo }}" alt="{{ e.company }}">
         </div>
+        {% endif %}
         <div class="exp-content">
           <div class="exp-header">
             <div>
@@ -165,12 +172,55 @@
 
 
 <!-- ══════════════════════════════════════════
+     VZDĚLÁNÍ
+══════════════════════════════════════════ -->
+<section id="education">
+  <div class="container">
+    <div class="section-header fade-up">
+      <p class="section-tag">03 — Vzdělání</p>
+      <h2 class="section-title">
+        Studium<br>
+        <span class="dim">&amp; jazyky</span>
+      </h2>
+    </div>
+
+    <div class="experience-list">
+      {% for e in education %}
+      <div class="experience-item fade-up">
+        <div class="exp-content">
+          <div class="exp-header">
+            <div>
+              <h3 class="exp-role">{{ e.role }}</h3>
+              <p class="exp-company">{{ e.company }}</p>
+            </div>
+            <div class="exp-period">{{ e.period }}</div>
+          </div>
+          <p class="exp-desc">{{ e.desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+      <div class="experience-item fade-up">
+        <div class="exp-content">
+          <div class="exp-header">
+            <div>
+              <h3 class="exp-role">Jazyky &amp; ostatní</h3>
+              <p class="exp-company">Angličtina — B2 First Certificate · Japonština — A1 · Řidičský průkaz sk. B</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
      TECHNOLOGIE
 ══════════════════════════════════════════ -->
 <section id="technologies">
   <div class="container">
     <div class="section-header text-center fade-up">
-      <p class="section-tag">03 — Technologie</p>
+      <p class="section-tag">04 — Technologie</p>
       <h2 class="section-title">S čím pracuji</h2>
     </div>
 
@@ -195,7 +245,7 @@
 <section id="projects">
   <div class="container">
     <div class="section-header fade-up">
-      <p class="section-tag">04 — Projekty</p>
+      <p class="section-tag">05 — Projekty</p>
       <h2 class="section-title">
         Vybrané práce<br>
         <span class="dim">&amp; experimenty</span>
@@ -208,7 +258,7 @@
       <div class="project-card fade-up">
         <div class="project-thumb">
           {% if p.thumb %}
-          <img src="/static/img/{{ p.thumb }}" alt="{{ p.title }}">
+          <img src="static/img/{{ p.thumb }}" alt="{{ p.title }}">
           {% else %}
           <div class="project-thumb-placeholder">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
@@ -251,9 +301,9 @@
 <section id="contact">
   <div class="container">
     <div class="section-header fade-up">
-      <p class="section-tag">05 — Kontakt</p>
+      <p class="section-tag">06 — Kontakt</p>
       <h2 class="section-title">
-        Máte projekt?<br>
+        Máte nabídku?<br>
         <span class="dim">Pojďme si promluvit.</span>
       </h2>
     </div>
@@ -263,8 +313,8 @@
       <!-- Left: info -->
       <div class="fade-up">
         <p style="color:var(--muted);font-size:.88rem;line-height:1.8;margin-bottom:2rem;">
-          Hledáte spolehlivého vývojáře pro váš projekt? Neváhejte mě kontaktovat —
-          odpovídám obvykle do 24 hodin.
+          Hledám stáž nebo praxi v oblasti IT, robotiky a automatizace.
+          Neváhejte mě kontaktovat — odpovídám obvykle do 24 hodin.
         </p>
 
         <a class="contact-info-item" href="https://github.com/Hispalus1" target="_blank" rel="noopener">
@@ -281,6 +331,11 @@
           luki.hrna@seznam.cz
         </a>
 
+        <a class="contact-info-item" href="https://www.linkedin.com/in/lukáš-hrňa" target="_blank" rel="noopener">
+          <div class="icon-box">in</div>
+          linkedin.com/in/lukáš-hrňa
+        </a>
+
         <a class="github-cta" href="https://github.com/Hispalus1" target="_blank" rel="noopener">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="var(--accent)">
             <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49v-1.71c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.1-1.5-1.1-1.5-.9-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.36 9.36 0 0 1 12 7.43c.85 0 1.71.12 2.51.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.82c0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/>
@@ -294,7 +349,9 @@
 
       <!-- Right: form -->
       <div class="fade-up">
-        <form class="contact-form" action="/contact" method="POST">
+        <form class="contact-form" action="{{ form_action }}" method="POST">
+          <input type="hidden" name="_subject" value="Nová zpráva z portfolia" />
+          <input type="hidden" name="_captcha" value="false" />
           <div class="form-group">
             <label class="form-label" for="name">Jméno</label>
             <input
@@ -360,6 +417,6 @@
 ></script>
 
 <!-- Custom JS -->
-<script src="/static/js/main.js"></script>
+<script src="static/js/main.js"></script>
 </body>
 </html>

@@ -389,6 +389,7 @@ section {
    EXPERIENCE
 ══════════════════════════════════════ */
 #experience { background: var(--bg); }
+#education { background: var(--bg2); }
 
 .experience-list {
   display: flex;
