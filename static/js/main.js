@@ -316,3 +316,16 @@ document.querySelectorAll('.stat-num[data-target]').forEach(el => statObserver.o
   resize();
   draw();
 })();
+
+// Contact form: po odeslání zablokuj tlačítko a ukaž, že se čeká
+(function () {
+  const form = document.querySelector('.contact-form');
+  const btn = document.getElementById('contactSubmit');
+  if (!form || !btn) return;
+  form.addEventListener('submit', () => {
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+    btn.style.cursor = 'wait';
+    btn.textContent = 'Odesílám… může to chvíli trvat ⏳';
+  });
+})();

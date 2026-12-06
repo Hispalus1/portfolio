@@ -386,9 +386,13 @@
             ></textarea>
           </div>
 
-          <button type="submit" class="btn-primary w-100">
+          <button type="submit" class="btn-primary w-100" id="contactSubmit">
             Odeslat zprávu →
           </button>
+          <p style="color:var(--muted);font-size:.75rem;line-height:1.6;margin:.75rem 0 0;">
+            ⏳ Odeslání může trvat i několik desítek sekund — po kliknutí prosím vyčkejte
+            a stránku nezavírejte.
+          </p>
         </form>
       </div>
 
